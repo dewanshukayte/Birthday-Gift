@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>For Aayushi ❤️</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:radial-gradient(circle,#0f2027,#203a43,#2c5364);
+color:white;
+text-align:center;
+overflow-x:hidden;
+}
+
+.page{
+display:none;
+padding:20px;
+max-width:900px;
+margin:auto;
+}
+
+#login{
+display:block;
+}
+
+.slideshow img{
+width:100%;
+max-height:80vh;
+object-fit:contain;
+border-radius:15px;
+}
+
+video{
+width:100%;
+max-height:80vh;
+border-radius:15px;
+margin-top:20px;
+object-fit:contain;
+}
+
+.text{
+font-size:20px;
+line-height:1.7;
+margin:25px 0;
+}
+
+button{
+padding:12px 25px;
+font-size:18px;
+border:none;
+border-radius:10px;
+margin:15px;
+cursor:pointer;
+}
+
+.next{
+background:#ff2e63;
+color:white;
+}
+
+.yes{
+background:#ff2e63;
+color:white;
+}
+
+.no{
+background:#ccc;
+position:absolute;
+}
+
+.star{
+position:absolute;
+width:2px;
+height:2px;
+background:white;
+}
+
+.shoot{
+position:absolute;
+width:3px;
+height:3px;
+background:white;
+animation:shoot 2s linear infinite;
+}
+
+@keyframes shoot{
+0%{transform:translate(0,0)}
+100%{transform:translate(-500px,300px)}
+}
+
+.heart{
+position:absolute;
+font-size:30px;
+animation:fall 3s linear;
+}
+
+@keyframes fall{
+0%{transform:translateY(-50px)}
+100%{transform:translateY(100vh)}
+}
+
+.confetti{
+position:absolute;
+width:8px;
+height:8px;
+background:red;
+animation:confetti 3s linear;
+}
+
+@keyframes confetti{
+0%{transform:translateY(-50px)}
+100%{transform:translateY(100vh)}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- PASSWORD -->
+
+<div class="page" id="login">
+
+<h1>🔐 Enter Secret Code</h1>
+
+<p>Hint: The birthday girl's name 🎂</p>
+
+<input id="pass" placeholder="Enter password">
+
+<br><br>
+
+<button onclick="check()">Enter</button>
+
+</div>
+
+<!-- PAGE 1 BIRTHDAY -->
+
+<div class="page" id="page1">
+
+<h1>🎂 Happy Birthday Aayushi 🎉</h1>
+
+<p class="text">
+
+Aayushi, today is the day someone truly special was born.
+
+I still remember the first time I saw you in the library.  
+It felt like a normal moment but somehow it stayed in my mind.
+
+Later when we started talking on Instagram, I realized you were not only beautiful but also someone who could make people smile easily.
+
+Your smile and presence make ordinary moments special.
+
+I wish that your birthday brings happiness, success and beautiful memories.
+
+</p>
+
+<div class="slideshow">
+<img id="slide" src="img1.jpg">
+</div>
+
+<button class="next" onclick="nextPage(2)">Next ➜</button>
+
+</div>
+
+<!-- PAGE 2 SORRY -->
+
+<div class="page" id="page2">
+
+<h1>💌 Something I Want To Say</h1>
+
+<p class="text">
+
+Before anything else, I want to say sorry if I ever made you uncomfortable or hurt you.
+
+Sometimes feelings make people act differently and if I ever made things awkward I truly apologize.
+
+You are someone I respect a lot.
+
+Also there is one small request — if you don't mind, please accept my Instagram request.  
+I would really like to stay connected and talk normally.
+
+</p>
+
+<button class="next" onclick="nextPage(3)">Next ➜</button>
+
+</div>
+
+<!-- PAGE 3 MEMORIES -->
+
+<div class="page" id="page3">
+
+<h1>✨ Moments That Made Me Smile</h1>
+
+<p class="text">
+
+These are some moments that remind me how special you are.
+
+Whenever I see them, they remind me of the first time I saw you in the library and the first time we talked on Instagram.
+
+</p>
+
+<video controls>
+<source src="video1.mp4" type="video/mp4">
+</video>
+
+<video controls>
+<source src="video2.mp4" type="video/mp4">
+</video>
+
+<button class="next" onclick="nextPage(4)">Next ➜</button>
+
+</div>
+
+<!-- PAGE 4 WHY SPECIAL -->
+
+<div class="page" id="page4">
+
+<h1>🌟 Why You Are Special To Me</h1>
+
+<p class="text">
+
+You are special not just because of your beauty but because of the way you make people feel around you.
+
+There is something about your smile that makes people forget their worries.
+
+Even small conversations with you can make someone's day better.
+
+Sometimes people come into our life unexpectedly but they leave a strong impact.
+
+For me, you are one of those people.
+
+</p>
+
+<button class="next" onclick="nextPage(5)">Next ➜</button>
+
+</div>
+
+<!-- PAGE 5 PROPOSAL -->
+
+<div class="page" id="page5">
+
+<h1>💖 One Question</h1>
+
+<p class="text">
+
+Aayushi, from the moment I first saw you in the library, something about you stayed in my mind.
+
+Later when we talked on Instagram, I realized that you are not only beautiful but also someone who can make people smile easily.
+
+You are someone who made ordinary moments feel special.
+
+I don't know what the future holds, but I know that I genuinely like you and respect you.
+
+So today I just want to ask you one honest question.
+
+
+</p>
+
+<h2>Aayushi, Will You Be My Girlfriend? 💗</h2>
+
+<button class="yes" onclick="yes()">Yes 💞</button>
+
+<button class="no" id="noBtn">No 😅</button>
+
+<div id="message"></div>
+
+</div>
+
+<script>
+
+/* password */
+
+function check(){
+
+let p=document.getElementById("pass").value.toLowerCase();
+
+if(p==="aayushi"){
+nextPage(1);
+confetti();
+}
+
+}
+
+/* page change */
+
+function nextPage(page){
+
+document.querySelectorAll(".page").forEach(p=>p.style.display="none");
+
+document.getElementById("page"+page).style.display="block";
+
+}
+
+/* slideshow */
+
+let images=["img1.jpg","img2.jpg","img3.jpg","img4.jpg"];
+
+let i=0;
+
+setInterval(()=>{
+
+i=(i+1)%images.length;
+
+let s=document.getElementById("slide");
+
+if(s){s.src=images[i];}
+
+},3000);
+
+/* runaway no */
+
+let noBtn=document.getElementById("noBtn");
+
+if(noBtn){
+
+noBtn.addEventListener("mouseover",()=>{
+
+let x=Math.random()*300;
+let y=Math.random()*300;
+
+noBtn.style.left=x+"px";
+noBtn.style.top=y+"px";
+
+});
+
+}
+
+/* yes */
+
+function yes(){
+
+document.getElementById("message").innerHTML="💞 That makes me really happy! Send me a snap 😊";
+
+window.open("https://snapchat.com/add/dewanshu_kayte2","_blank");
+
+for(let i=0;i<40;i++){
+
+let heart=document.createElement("div");
+
+heart.innerHTML="💞";
+
+heart.className="heart";
+
+heart.style.left=Math.random()*100+"vw";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),3000);
+
+}
+
+}
+
+/* stars */
+
+for(let i=0;i<120;i++){
+
+let star=document.createElement("div");
+
+star.className="star";
+
+star.style.left=Math.random()*100+"vw";
+star.style.top=Math.random()*100+"vh";
+
+document.body.appendChild(star);
+
+}
+
+/* shooting stars */
+
+setInterval(()=>{
+
+let s=document.createElement("div");
+
+s.className="shoot";
+
+s.style.left=Math.random()*100+"vw";
+
+document.body.appendChild(s);
+
+setTimeout(()=>s.remove(),2000);
+
+},2000);
+
+/* confetti */
+
+function confetti(){
+
+for(let i=0;i<60;i++){
+
+let c=document.createElement("div");
+
+c.className="confetti";
+
+c.style.left=Math.random()*100+"vw";
+
+document.body.appendChild(c);
+
+setTimeout(()=>c.remove(),3000);
+
+}
+
+}
+
+</script>
+
+</body>
+
+</html>
